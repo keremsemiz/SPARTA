@@ -1,0 +1,27 @@
+.env
+.env.*
+*.env
+
+*.pem
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# VS Code
+.vscode/
+.vscode/*
+
+# Database
+*.db
+flask_session/
+
+# Temporary files
+temp_*
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db

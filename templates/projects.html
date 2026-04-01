@@ -1,0 +1,98 @@
+
+<head>
+    <title>MySparta - Projects</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+</head>
+
+<div class="projects-container">
+
+    <div class="projects-header">
+        <img src="{{ url_for('static', filename='img/SPARTA.png') }}" alt="SPARTA Logo", style="height: 50px;">
+        <h1><em>My</em>SPARTA</h1>
+        <nav class="user-nav user-controls">
+            <a href="/app" class="nav-link">Back to Analysis</a>
+            <span>{{ user.name }}</span>
+            <a href="/logout" class="logout-button">Logout</a>
+        </nav>
+    </div>
+        <h1>Your Projects</h1>
+        <button id="new-project-btn" class="action-button">+ New Project</button>
+
+    {% if projects %}
+    <div class="projects-grid">
+        {% for project in projects %}
+        <div class="project-card">
+            <h3>{{ project.name }}</h3>
+            <div class="project-description">{{ project.description }}</div>
+
+            <div class="project-analysis-summary">
+                {% if project.analysis_summary %}
+                <h4>Latest Analysis</h4>
+                <p>
+                    <span class="analysis-type">{{ project.analysis_summary.type|capitalize }}</span>
+                    <span class="analysis-filename">{{ project.analysis_summary.filename }}</span>
+                </p>
+                {% else %}
+                <p><em>No analyses saved</em></p>
+                {% endif %}
+            </div>
+
+            <div class="project-meta">
+                <div class="date-item">
+                    <span class="date-label">Created:</span>
+                    <span class="date-format date-value" data-date="{{ project.created_at }}">
+                        {{ project.created_at }}
+                    </span>
+                </div>
+                <div class="date-item">
+                    <span class="date-label">Modified:</span>
+                    <span class="date-format date-value" data-date="{{ project.updated_at }}">
+                        {{ project.updated_at }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="project-actions">
+                <a href="/projects/{{ project.id }}" class="action-buttonPR">View Details</a>
+                <a href="/app?project={{ project.id }}" class="action-buttonPR">Open in SPARTA</a>
+                <button class="action-buttonPR edit-project" data-id="{{ project.id }}">Edit</button>
+                <button class="action-buttonPR danger delete-project" data-id="{{ project.id }}">Delete</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>You don't have any projects yet.</p>
+    {% endif %}
+</div>
+
+<div id="edit-project-modal" class="modal">
+    <div class="modal-content">
+        <h3 id="modal-title">Edit Project</h3>
+        <button class="close-modal" id="close-edit-modal" type="button">X</button>
+
+        <form id="edit-project-form" autocomplete="off">
+            <input type="hidden" id="project-id">
+
+            <div class="form-group">
+                <label for="project-name">Project Name</label>
+                <input type="text" id="project-name" required autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label for="project-desc">Description</label>
+                <textarea id="project-desc" rows="4" autocomplete="off"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button style="transform: scale(1.1); border: rgb(12, 148, 0) 1px solid;" type="submit" id="save-project-btn" class="action-buttonPR save">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>

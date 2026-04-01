@@ -1,0 +1,618 @@
+{
+  "corpus_size": 33,
+  "settings": {
+    "s11_threshold": 40.0,
+    "s11_separation": 0.02,
+    "s11_smoothing": 2.0,
+    "s21_threshold": 20.0,
+    "s21_separation": 0.02,
+    "s11_s22_threshold": 0.5,
+    "z0": "auto",
+    "reflection_max_modes": 3.0,
+    "transmission_max_modes": 20.0
+  },
+  "runs": {
+    "reflection": {
+      "cold": {
+        "files": 33,
+        "total_sec": 0.6349277090048417,
+        "mean_sec": 0.019240233606207326,
+        "median_sec": 0.014942666981369257,
+        "max_sec": 0.04631041700486094,
+        "mean_modes": 0.9393939393939394,
+        "valid_modes": 31
+      },
+      "warm": {
+        "files": 33,
+        "total_sec": 0.016109875054098666,
+        "mean_sec": 0.0004881780319423838,
+        "median_sec": 0.0003687920398078859,
+        "max_sec": 0.0009248749702237546,
+        "mean_modes": 0.9393939393939394,
+        "valid_modes": 31
+      },
+      "samples": [
+        {
+          "file": "files/01042025/S11-LOOP3.S2P",
+          "analysis_type": "reflection",
+          "points": 6001,
+          "elapsed_sec": 0.014154292002785951,
+          "modes": 2,
+          "valid_modes": 2,
+          "warnings": [
+            "5768/6001 points had |S11| > 0.95; impedance was regularized near singularities."
+          ],
+          "q_methods": []
+        },
+        {
+          "file": "files/01042025/S11-LOOP3_ROTATED.S2P",
+          "analysis_type": "reflection",
+          "points": 6001,
+          "elapsed_sec": 0.014753292023669928,
+          "modes": 2,
+          "valid_modes": 2,
+          "warnings": [
+            "5739/6001 points had |S11| > 0.95; impedance was regularized near singularities."
+          ],
+          "q_methods": []
+        },
+        {
+          "file": "files/01042025/S12-LOOP3AND0_QL.S2P",
+          "analysis_type": "reflection",
+          "points": 6001,
+          "elapsed_sec": 0.015883459011092782,
+          "modes": 2,
+          "valid_modes": 2,
+          "warnings": [
+            "4503/6001 points had |S11| > 0.95; impedance was regularized near singularities."
+          ],
+          "q_methods": []
+        },
+        {
+          "file": "files/02042025/S11-LOOP1_+0DEG_LONGSIDE.S2P",
+          "analysis_type": "reflection",
+          "points": 6001,
+          "elapsed_sec": 0.015354375005699694,
+          "modes": 0,
+          "valid_modes": 0,
+          "warnings": [
+            "6001/6001 points had |S11| > 0.95; impedance was regularized near singularities."
+          ],
+          "q_methods": []
+        },
+        {
+          "file": "files/02042025/S11-LOOP1_+10DEG_LONGSIDE.S2P",
+          "analysis_type": "reflection",
+          "points": 6001,
+          "elapsed_sec": 0.01446049998048693,
+          "modes": 0,
+          "valid_modes": 0,
+          "warnings": [
+            "6001/6001 points had |S11| > 0.95; impedance was regularized near singularities."
+          ],
+          "q_methods": []
+        },
+        {
+          "file": "files/02042025/S11-LOOP1_-90DEG_LONGSIDE.S2P",
+          "analysis_type": "reflection",
+          "points": 6001,
+          "elapsed_sec": 0.013937000010628253,
+          "modes": 2,
+          "valid_modes": 2,
+          "warnings": [
+            "5905/6001 points had |S11| > 0.95; impedance was regularized near singularities."
+          ],
+          "q_methods": []
+        },
+        {
+          "file": "files/02042025/S11-LOOP3_+-180DEG.S2P",
+          "analysis_type": "reflection",
+          "points": 6001,
+          "elapsed_sec": 0.012664041947573423,
+          "modes": 2,
+          "valid_modes": 2,
+          "warnings": [
+            "5776/6001 points had |S11| > 0.95; impedance was regularized near singularities."
+          ],
+          "q_methods": []
+        },
+        {
+          "file": "files/02042025/S11-LOOP3_+05DEG_LONGSIDE.S2P",
+          "analysis_type": "reflection",
+          "points": 6001,
+          "elapsed_sec": 0.013923165970481932,
+          "modes": 2,
+          "valid_modes": 2,
+          "warnings": [
+            "5444/6001 points had |S11| > 0.95; impedance was regularized near singularities."
+          ],
+          "q_methods": []
+        },
+        {
+          "file": "files/02042025/S11-LOOP3_-05DEG_LONGSIDE.S2P",
+          "analysis_type": "reflection",
+          "points": 6001,
+          "elapsed_sec": 0.03872504096943885,
+          "modes": 2,
+          "valid_modes": 2,
+          "warnings": [
+            "5108/6001 points had |S11| > 0.95; impedance was regularized near singularities."
+          ],
+          "q_methods": []
+        },
+        {
+          "file": "files/02042025/S11-LOOP3_-30DEG.S2P",
+          "analysis_type": "reflection",
+          "points": 6001,
+          "elapsed_sec": 0.014942666981369257,
+          "modes": 2,
+          "valid_modes": 2,
+          "warnings": [
+            "5719/6001 points had |S11| > 0.95; impedance was regularized near singularities."
+          ],
+          "q_methods": []
+        }
+      ]
+    },
+    "transmission": {
+      "cold": {
+        "files": 33,
+        "total_sec": 0.58399470517179,
+        "mean_sec": 0.01769680924763,
+        "median_sec": 0.016522582969628274,
+        "max_sec": 0.06264508300228044,
+        "mean_modes": 4.181818181818182,
+        "valid_modes": 113
+      },
+      "warm": {
+        "files": 33,
+        "total_sec": 0.014015374064911157,
+        "mean_sec": 0.0004247083049973078,
+        "median_sec": 0.00033320800866931677,
+        "max_sec": 0.0006874999962747097,
+        "mean_modes": 4.181818181818182,
+        "valid_modes": 113
+      },
+      "samples": [
+        {
+          "file": "files/01042025/S11-LOOP3.S2P",
+          "analysis_type": "transmission",
+          "points": 6001,
+          "elapsed_sec": 0.010813250031787902,
+          "modes": 1,
+          "valid_modes": 1,
+          "warnings": [],
+          "q_methods": [
+            "3dB_interpolation"
+          ]
+        },
+        {
+          "file": "files/01042025/S11-LOOP3_ROTATED.S2P",
+          "analysis_type": "transmission",
+          "points": 6001,
+          "elapsed_sec": 0.022845415980555117,
+          "modes": 1,
+          "valid_modes": 1,
+          "warnings": [],
+          "q_methods": [
+            "3dB_interpolation"
+          ]
+        },
+        {
+          "file": "files/01042025/S12-LOOP3AND0_QL.S2P",
+          "analysis_type": "transmission",
+          "points": 6001,
+          "elapsed_sec": 0.018131791963241994,
+          "modes": 2,
+          "valid_modes": 0,
+          "warnings": [
+            "Mode at 746.085 MHz failed symmetry validation: |S11-S22| = 2.38 dB.",
+            "Mode at 751.665 MHz failed symmetry validation: |S11-S22| = 11.47 dB."
+          ],
+          "q_methods": [
+            "3dB_interpolation"
+          ]
+        },
+        {
+          "file": "files/02042025/S11-LOOP1_+0DEG_LONGSIDE.S2P",
+          "analysis_type": "transmission",
+          "points": 6001,
+          "elapsed_sec": 0.012495208997279406,
+          "modes": 1,
+          "valid_modes": 1,
+          "warnings": [],
+          "q_methods": [
+            "3dB_interpolation"
+          ]
+        },
+        {
+          "file": "files/02042025/S11-LOOP1_+10DEG_LONGSIDE.S2P",
+          "analysis_type": "transmission",
+          "points": 6001,
+          "elapsed_sec": 0.011102457996457815,
+          "modes": 1,
+          "valid_modes": 1,
+          "warnings": [],
+          "q_methods": [
+            "3dB_interpolation"
+          ]
+        },
+        {
+          "file": "files/02042025/S11-LOOP1_-90DEG_LONGSIDE.S2P",
+          "analysis_type": "transmission",
+          "points": 6001,
+          "elapsed_sec": 0.011481249995995313,
+          "modes": 1,
+          "valid_modes": 1,
+          "warnings": [],
+          "q_methods": [
+            "3dB_interpolation"
+          ]
+        },
+        {
+          "file": "files/02042025/S11-LOOP3_+-180DEG.S2P",
+          "analysis_type": "transmission",
+          "points": 6001,
+          "elapsed_sec": 0.010832125029992312,
+          "modes": 1,
+          "valid_modes": 1,
+          "warnings": [],
+          "q_methods": [
+            "3dB_interpolation"
+          ]
+        },
+        {
+          "file": "files/02042025/S11-LOOP3_+05DEG_LONGSIDE.S2P",
+          "analysis_type": "transmission",
+          "points": 6001,
+          "elapsed_sec": 0.011495000042486936,
+          "modes": 1,
+          "valid_modes": 1,
+          "warnings": [],
+          "q_methods": [
+            "3dB_interpolation"
+          ]
+        },
+        {
+          "file": "files/02042025/S11-LOOP3_-05DEG_LONGSIDE.S2P",
+          "analysis_type": "transmission",
+          "points": 6001,
+          "elapsed_sec": 0.012268375023268163,
+          "modes": 1,
+          "valid_modes": 1,
+          "warnings": [],
+          "q_methods": [
+            "3dB_interpolation"
+          ]
+        },
+        {
+          "file": "files/02042025/S11-LOOP3_-30DEG.S2P",
+          "analysis_type": "transmission",
+          "points": 6001,
+          "elapsed_sec": 0.011345916020218283,
+          "modes": 1,
+          "valid_modes": 1,
+          "warnings": [],
+          "q_methods": [
+            "3dB_interpolation"
+          ]
+        }
+      ]
+    }
+  },
+  "evaluation": {
+    "reflection": {
+      "per_file": [
+        {
+          "file": "S11-LOOP3.S2P",
+          "predicted": 2,
+          "references": 2,
+          "matched": 2,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "file": "S11-LOOP3_ROTATED.S2P",
+          "predicted": 2,
+          "references": 2,
+          "matched": 2,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "file": "S12-LOOP3AND0_QL.S2P",
+          "predicted": 2,
+          "references": 2,
+          "matched": 2,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "file": "S11-LOOP1_+0DEG_LONGSIDE.S2P",
+          "predicted": 0,
+          "references": 2,
+          "matched": 0,
+          "false_positives": 0,
+          "false_negatives": 2
+        },
+        {
+          "file": "S11-LOOP1_+10DEG_LONGSIDE.S2P",
+          "predicted": 0,
+          "references": 3,
+          "matched": 0,
+          "false_positives": 0,
+          "false_negatives": 3
+        },
+        {
+          "file": "S11-LOOP1_-90DEG_LONGSIDE.S2P",
+          "predicted": 2,
+          "references": 2,
+          "matched": 2,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "file": "S11-LOOP3_+-180DEG.S2P",
+          "predicted": 2,
+          "references": 2,
+          "matched": 2,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "file": "S11-LOOP3_+05DEG_LONGSIDE.S2P",
+          "predicted": 2,
+          "references": 2,
+          "matched": 2,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "file": "S11-LOOP3_-05DEG_LONGSIDE.S2P",
+          "predicted": 2,
+          "references": 3,
+          "matched": 2,
+          "false_positives": 0,
+          "false_negatives": 1
+        },
+        {
+          "file": "S11-LOOP3_-30DEG.S2P",
+          "predicted": 2,
+          "references": 2,
+          "matched": 2,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "file": "S11-LOOP3_-80DEG_LONGSIDE.S2P",
+          "predicted": 2,
+          "references": 2,
+          "matched": 2,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "file": "S11-LOOP3_-90DEG.S2P",
+          "predicted": 1,
+          "references": 1,
+          "matched": 1,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "file": "S11-LOOP3_-90DEG_LONGSIDE.S2P",
+          "predicted": 2,
+          "references": 2,
+          "matched": 2,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "file": "S11-LOOP3_0DEG.S2P",
+          "predicted": 1,
+          "references": 2,
+          "matched": 1,
+          "false_positives": 0,
+          "false_negatives": 1
+        },
+        {
+          "file": "S11-LOOP3_0DEG_LONGSIDE.S2P",
+          "predicted": 2,
+          "references": 2,
+          "matched": 2,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "file": "E-MPROBES_ONAXIS.S2P",
+          "predicted": 2,
+          "references": 2,
+          "matched": 2,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "file": "E-MPROBES_ONAXIS2.S2P",
+          "predicted": 2,
+          "references": 2,
+          "matched": 2,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "file": "EPROBES_ONAXIS(SLOPE)_LIMITCOUPLING.S2P",
+          "predicted": 0,
+          "references": 1,
+          "matched": 0,
+          "false_positives": 0,
+          "false_negatives": 1
+        },
+        {
+          "file": "EPROBES_ONAXIS(SLOPE)_MINCOUPLING.S2P",
+          "predicted": 0,
+          "references": 1,
+          "matched": 0,
+          "false_positives": 0,
+          "false_negatives": 1
+        },
+        {
+          "file": "EPROBES_ONAXIS(SLOPE)_MODE1COUPLING.S2P",
+          "predicted": 1,
+          "references": 1,
+          "matched": 1,
+          "false_positives": 0,
+          "false_negatives": 0
+        }
+      ],
+      "summary": {
+        "matching_tolerance_mhz": 0.5,
+        "files_with_references": 20,
+        "reference_modes": 38,
+        "predicted_modes": 29,
+        "true_positives": 29,
+        "false_positives": 0,
+        "false_negatives": 9,
+        "detection_rate_percent": 76.31578947368422,
+        "precision_percent": 100.0,
+        "precision_ci95_percent": [
+          88.30302015002593,
+          100.0
+        ],
+        "recall_percent": 76.31578947368422,
+        "recall_ci95_percent": [
+          60.7931876367602,
+          87.00629298294591
+        ],
+        "f1_percent": 86.56716417910448,
+        "mean_freq_error_percent": 0.0,
+        "median_freq_error_percent": 0.0,
+        "mean_freq_error_ci95_percent": [
+          0.0,
+          0.0
+        ],
+        "mean_q_error_percent": null,
+        "median_q_error_percent": null,
+        "mean_q_error_ci95_percent": null,
+        "q_error_samples": 0
+      }
+    },
+    "transmission": {
+      "per_file": [
+        {
+          "file": "E-MPROBES_ONAXIS2.S2P",
+          "predicted": 1,
+          "references": 1,
+          "matched": 0,
+          "false_positives": 1,
+          "false_negatives": 1
+        },
+        {
+          "file": "EPROBES_ONAXIS(SLOPE)_LIMITCOUPLING.S2P",
+          "predicted": 2,
+          "references": 2,
+          "matched": 2,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "file": "EPROBES_ONAXIS(SLOPE)_MINCOUPLING.S2P",
+          "predicted": 2,
+          "references": 2,
+          "matched": 2,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "file": "EPROBES_ONAXIS(SLOPE)_MODE1COUPLING.S2P",
+          "predicted": 1,
+          "references": 1,
+          "matched": 0,
+          "false_positives": 1,
+          "false_negatives": 1
+        },
+        {
+          "file": "1p118.s2p",
+          "predicted": 1,
+          "references": 1,
+          "matched": 1,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "file": "EprobeBellow-HprobeOnAxis_First2modes.s2p",
+          "predicted": 16,
+          "references": 9,
+          "matched": 9,
+          "false_positives": 7,
+          "false_negatives": 0
+        },
+        {
+          "file": "EprobeOnAxis_EprobeManBody.s2p",
+          "predicted": 11,
+          "references": 12,
+          "matched": 11,
+          "false_positives": 0,
+          "false_negatives": 1
+        },
+        {
+          "file": "HprobeOnAxis_EprobeManBody.s2p",
+          "predicted": 10,
+          "references": 12,
+          "matched": 10,
+          "false_positives": 0,
+          "false_negatives": 2
+        },
+        {
+          "file": "HprobeOnAxis_EprobeManBody_FullTrace.s2p",
+          "predicted": 17,
+          "references": 21,
+          "matched": 16,
+          "false_positives": 1,
+          "false_negatives": 5
+        },
+        {
+          "file": "EprobeManBody-HprobeOnAxis.s2p",
+          "predicted": 14,
+          "references": 13,
+          "matched": 12,
+          "false_positives": 2,
+          "false_negatives": 1
+        }
+      ],
+      "summary": {
+        "matching_tolerance_mhz": 0.5,
+        "files_with_references": 10,
+        "reference_modes": 74,
+        "predicted_modes": 75,
+        "true_positives": 63,
+        "false_positives": 12,
+        "false_negatives": 11,
+        "detection_rate_percent": 85.13513513513513,
+        "precision_percent": 84.0,
+        "precision_ci95_percent": [
+          74.08329231474534,
+          90.60348639642386
+        ],
+        "recall_percent": 85.13513513513513,
+        "recall_ci95_percent": [
+          75.31050748280741,
+          91.4919404515006
+        ],
+        "f1_percent": 84.56375838926174,
+        "mean_freq_error_percent": 0.0,
+        "median_freq_error_percent": 0.0,
+        "mean_freq_error_ci95_percent": [
+          0.0,
+          0.0
+        ],
+        "mean_q_error_percent": 1.563930753722213e-08,
+        "median_q_error_percent": 1.1860022068859494e-08,
+        "mean_q_error_ci95_percent": [
+          1.1894835967309889e-08,
+          2.0064124056499946e-08
+        ],
+        "q_error_samples": 63
+      }
+    }
+  }
+}

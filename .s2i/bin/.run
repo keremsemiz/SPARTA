@@ -1,0 +1,8 @@
+#!/bin/bash
+set -e
+
+# Initialize database directory
+mkdir -p /opt/app-root/src/flask_session
+
+# Run the application
+exec gunicorn --bind 0.0.0.0:8080 app:server

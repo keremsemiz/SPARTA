@@ -1,0 +1,2 @@
+file,analysis_type,freq_mhz,q_loaded,mode_label,is_valid,labeler,review_status,notes
+files/example.s2p,reflection,755.050000,,mode_1,true,expert_a,adjudicated,example row

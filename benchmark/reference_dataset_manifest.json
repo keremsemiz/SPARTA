@@ -1,0 +1,31 @@
+{
+  "generated_at_utc": "2026-04-01T12:01:02.663003+00:00",
+  "source_csv": "benchmark/annotated.csv",
+  "reference_dataset": "benchmark/reference_dataset.csv",
+  "source_rows": 150,
+  "frozen_rows": 132,
+  "review_status_counts": {
+    "adjudicated": 132,
+    "rejected": 18
+  },
+  "analysis_type_counts": {
+    "transmission": 94,
+    "reflection": 38
+  },
+  "labelers": [
+    "M. Neroni"
+  ],
+  "single_labeler_only": true,
+  "corpus_size": 33,
+  "settings": {
+    "s11_threshold": 40.0,
+    "s11_separation": 0.02,
+    "s11_smoothing": 2.0,
+    "s21_threshold": 20.0,
+    "s21_separation": 0.02,
+    "s11_s22_threshold": 0.5,
+    "z0": "auto",
+    "reflection_max_modes": 3.0,
+    "transmission_max_modes": 20.0
+  }
+}

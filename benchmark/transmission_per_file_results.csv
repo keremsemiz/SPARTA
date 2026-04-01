@@ -1,0 +1,11 @@
+file,predicted,references,matched,false_positives,false_negatives
+E-MPROBES_ONAXIS2.S2P,1,1,0,1,1
+EPROBES_ONAXIS(SLOPE)_LIMITCOUPLING.S2P,2,2,2,0,0
+EPROBES_ONAXIS(SLOPE)_MINCOUPLING.S2P,2,2,2,0,0
+EPROBES_ONAXIS(SLOPE)_MODE1COUPLING.S2P,1,1,0,1,1
+1p118.s2p,1,1,1,0,0
+EprobeBellow-HprobeOnAxis_First2modes.s2p,16,9,9,7,0
+EprobeOnAxis_EprobeManBody.s2p,11,12,11,0,1
+HprobeOnAxis_EprobeManBody.s2p,10,12,10,0,2
+HprobeOnAxis_EprobeManBody_FullTrace.s2p,17,21,16,1,5
+EprobeManBody-HprobeOnAxis.s2p,14,13,12,2,1

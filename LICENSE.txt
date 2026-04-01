@@ -1,0 +1,5 @@
+Academic Free License 3.0
+
+The canonical license text for this repository is stored in the file `LICENSE`.
+This companion file exists so the repository contains the `LICENSE.txt` artifact
+requested by SoftwareX submission guidance.
