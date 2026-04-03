@@ -1,45 +1,74 @@
 # SPARTA
 
-SPARTA is a research software application for resonance analysis of Touchstone S-parameter files. It provides:
+SPARTA is an open-source Python framework for automated resonance analysis from
+Touchstone VNA measurements. The name expands to
+`Spectral Parameter Analysis for Resonance Tracking and Assessment`.
 
-- reflection analysis from `S11`
-- transmission analysis from `S21/S11/S22`
-- mode validation, coupling, impedance, and Q estimation
-- a Dash web UI for interactive inspection
-- a reproducible batch benchmark and benchmark-freeze workflow
+The current release combines in-memory Touchstone parsing, unified multi-mode
+resonance detection, loaded-Q estimation for transmission-mode analysis,
+coupling and impedance analysis, interactive Dash/Plotly visualization, and a
+cache-first execution model in a single web-based workflow.
 
-This repository is structured for SoftwareX-style software publication:
+- Repository: <https://github.com/keremsemiz/SPARTA>
+- Software DOI: <https://doi.org/10.5281/zenodo.19368994>
+- License: Academic Free License v3.0
+- Current software version: `v1.0`
 
-- `README.md` and `LICENSE.txt` are present at the repository root
-- canonical source code lives under [`src/sparta`](/Users/keremsemiz/Downloads/SPARTA-Release/src/sparta)
-- benchmark data and frozen benchmark artifacts live under [`benchmark`](/Users/keremsemiz/Downloads/SPARTA-Release/benchmark)
-- tests, CI, and documentation are included in-repo
+## What SPARTA Does
 
-## Current Status
+- analyzes reflection-mode resonances from `S11`
+- analyzes transmission-mode resonances from `S21` with `S11/S22` validation
+- estimates loaded Q in transmission mode using `3 dB` interpolation with
+  explicit fallbacks
+- computes coupling factor `beta`, coupling classification, impedance, phase,
+  and group delay
+- provides an interactive Dash web interface for per-file inspection
+- includes a frozen benchmark package and a reproducible benchmark CLI
 
-The codebase now supports:
+## Current Release Summary
 
-- in-memory Touchstone parsing without repo-local temp files
-- settings-aware analysis and server-side result caching
-- reusable analysis entry points in [`src/sparta/utils/data_processing.py`](/Users/keremsemiz/Downloads/SPARTA-Release/src/sparta/utils/data_processing.py)
-- automated tests and a reproducible benchmark harness
-- a frozen benchmark package generated from expert annotations
+The `v1.0` release uses a deterministic in-memory analysis pipeline implemented
+in [`src/sparta`](src/sparta).
 
-What it does not yet provide on its own:
+Key analysis defaults:
 
-- a public DOI-backed release archive
-- a completed SoftwareX manuscript in the official template
-- confirmed authorship / citation metadata for final release
+- `s11_threshold = 40.0`
+- `s11_separation = 0.02 MHz`
+- `s11_smoothing = 2.0`
+- `s21_threshold = 20.0`
+- `s21_separation = 0.02 MHz`
+- `s11_s22_threshold = 0.5 dB`
+- `z0 = auto`
+- `reflection_max_modes = 3`
+- `transmission_max_modes = 20`
 
-## Quick Start
+Performance and benchmark results for the current frozen corpus:
 
-Install dependencies:
+| Analysis mode | Precision | Recall | F1 | Cold mean runtime | Warm mean runtime |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Reflection | 100.00% | 76.32% | 86.57% | 19.24 ms/file | 0.49 ms/file |
+| Transmission | 84.00% | 85.14% | 84.56% | 17.70 ms/file | 0.42 ms/file |
+
+These figures come from the frozen benchmark package in [`benchmark`](benchmark)
+and are summarized in [`benchmark/benchmark_results.md`](benchmark/benchmark_results.md).
+
+## Installation
+
+SPARTA is tested with Python `>=3.10`.
 
 ```bash
 python3 -m pip install -r requirements.txt
 ```
 
-Run the test suite:
+## Quick Start
+
+Run the web application:
+
+```bash
+python3 app.py
+```
+
+Run the automated test suite:
 
 ```bash
 python3 -m pytest -q
@@ -48,55 +77,13 @@ python3 -m pytest -q
 Run the benchmark on the bundled corpus:
 
 ```bash
-python3 scripts/benchmark_analysis.py --corpus files --repeat 1
-```
-
-Start the web application:
-
-```bash
-python3 app.py
-```
-
-The root-level `app.py`, `callbacks.py`, `layout.py`, `database.py`, `auth.py`, and `utils/` modules are compatibility shims. The canonical source tree is under [`src/sparta`](/Users/keremsemiz/Downloads/SPARTA-Release/src/sparta).
-
-## Repository Structure
-
-- [`src/sparta/app.py`](/Users/keremsemiz/Downloads/SPARTA-Release/src/sparta/app.py): Flask and Dash application entry point
-- [`src/sparta/callbacks.py`](/Users/keremsemiz/Downloads/SPARTA-Release/src/sparta/callbacks.py): Dash callback layer
-- [`src/sparta/layout.py`](/Users/keremsemiz/Downloads/SPARTA-Release/src/sparta/layout.py): UI layout
-- [`src/sparta/utils/data_processing.py`](/Users/keremsemiz/Downloads/SPARTA-Release/src/sparta/utils/data_processing.py): analysis core
-- [`src/sparta/utils/plotting.py`](/Users/keremsemiz/Downloads/SPARTA-Release/src/sparta/utils/plotting.py): plotting helpers
-- [`scripts/benchmark_analysis.py`](/Users/keremsemiz/Downloads/SPARTA-Release/scripts/benchmark_analysis.py): timing and reference-scoring CLI
-- [`scripts/prepare_benchmark_release.py`](/Users/keremsemiz/Downloads/SPARTA-Release/scripts/prepare_benchmark_release.py): freeze a working annotation CSV into a publication benchmark package
-- [`benchmark/`](/Users/keremsemiz/Downloads/SPARTA-Release/benchmark): annotation inputs, frozen benchmark, and generated benchmark artifacts
-- [`tests/`](/Users/keremsemiz/Downloads/SPARTA-Release/tests): automated tests
-- [`docs/`](/Users/keremsemiz/Downloads/SPARTA-Release/docs): submission and publication guidance
-- [`manuscript/`](/Users/keremsemiz/Downloads/SPARTA-Release/manuscript): manuscript-facing preparation notes
-
-## Benchmarking and Accuracy
-
-The benchmark CLI supports two modes:
-
-1. Timing-only benchmarking on a Touchstone corpus
-2. Accuracy scoring against a manually curated reference CSV
-
-Timing only:
-
-```bash
-python3 scripts/benchmark_analysis.py --corpus files --repeat 3
-```
-
-Timing plus accuracy scoring:
-
-```bash
 python3 scripts/benchmark_analysis.py \
   --corpus files \
   --repeat 1 \
-  --freq-tolerance-mhz 0.5 \
   --references benchmark/reference_dataset.csv
 ```
 
-Freeze a working annotation CSV into a paper-ready benchmark package:
+Freeze a working annotation table into a reproducible benchmark package:
 
 ```bash
 python3 scripts/prepare_benchmark_release.py \
@@ -105,43 +92,88 @@ python3 scripts/prepare_benchmark_release.py \
   --output-dir benchmark
 ```
 
-The reference CSV format is documented in:
+## Repository Layout
 
-- [benchmark/README.md](/Users/keremsemiz/Downloads/SPARTA-Release/benchmark/README.md)
-- [benchmark/reference_template.csv](/Users/keremsemiz/Downloads/SPARTA-Release/benchmark/reference_template.csv)
-- [docs/BENCHMARK_PROTOCOL.md](/Users/keremsemiz/Downloads/SPARTA-Release/docs/BENCHMARK_PROTOCOL.md)
+- [`src/sparta/app.py`](src/sparta/app.py): Flask and Dash application entry point
+- [`src/sparta/callbacks.py`](src/sparta/callbacks.py): Dash callback layer
+- [`src/sparta/layout.py`](src/sparta/layout.py): UI layout
+- [`src/sparta/utils/data_processing.py`](src/sparta/utils/data_processing.py): analysis core
+- [`src/sparta/utils/plotting.py`](src/sparta/utils/plotting.py): plotting helpers
+- [`src/sparta/utils/analysis_cache.py`](src/sparta/utils/analysis_cache.py): LRU analysis cache
+- [`scripts/benchmark_analysis.py`](scripts/benchmark_analysis.py): timing and scoring CLI
+- [`scripts/prepare_benchmark_release.py`](scripts/prepare_benchmark_release.py): benchmark freezer
+- [`benchmark`](benchmark): working annotations, frozen benchmark, and reports
+- [`tests`](tests): automated tests
+- [`docs`](docs): publication and benchmark notes
+- [`manuscript`](manuscript): manuscript support material
 
-The benchmark CLI now reports:
+The root-level `app.py`, `callbacks.py`, `layout.py`, `database.py`, `auth.py`,
+and `utils/` modules are compatibility shims. The canonical source tree is
+under [`src/sparta`](src/sparta), which keeps the repository aligned with
+SoftwareX expectations for `repo/src`.
 
-- timing on cold and warm cache passes
-- true positives, false positives, and false negatives
-- precision, recall, and F1
-- mean and median frequency and Q error
-- Wilson confidence intervals for precision and recall
-- bootstrap confidence intervals for mean frequency and Q error
+## Benchmark Package
 
-The Dash application also includes a `Benchmark Labeling` tab for expert annotation. It lets labelers upload a file, click resonance positions directly on the plotted trace, review the snapped frequency and suggested metadata, and download the accumulated rows as a benchmark-ready CSV.
+The current frozen benchmark package contains:
 
-The repository now also contains a frozen benchmark package generated from the current adjudicated annotation file:
+- [`benchmark/reference_dataset.csv`](benchmark/reference_dataset.csv)
+- [`benchmark/reference_dataset_manifest.json`](benchmark/reference_dataset_manifest.json)
+- [`benchmark/benchmark_results.json`](benchmark/benchmark_results.json)
+- [`benchmark/benchmark_results.md`](benchmark/benchmark_results.md)
+- [`benchmark/reflection_per_file_results.csv`](benchmark/reflection_per_file_results.csv)
+- [`benchmark/transmission_per_file_results.csv`](benchmark/transmission_per_file_results.csv)
 
-- [`benchmark/reference_dataset.csv`](/Users/keremsemiz/Downloads/SPARTA-Release/benchmark/reference_dataset.csv)
-- [`benchmark/reference_dataset_manifest.json`](/Users/keremsemiz/Downloads/SPARTA-Release/benchmark/reference_dataset_manifest.json)
-- [`benchmark/benchmark_results.json`](/Users/keremsemiz/Downloads/SPARTA-Release/benchmark/benchmark_results.json)
-- [`benchmark/benchmark_results.md`](/Users/keremsemiz/Downloads/SPARTA-Release/benchmark/benchmark_results.md)
+Current frozen benchmark facts:
 
-Use the frozen dataset for reproducible scoring. If the benchmark comes from a single labeler or was created with SPARTA assistance, describe that limitation honestly in the manuscript.
+- corpus size: `33` Touchstone files
+- source annotation rows: `150`
+- frozen adjudicated rows: `132`
+- reflection references: `38`
+- transmission references: `94`
+- current labeler count recorded in the manifest: `1`
 
-## SoftwareX Readiness
+The current benchmark should therefore be described as a
+`single-labeler adjudicated benchmark`. Do not claim inter-rater agreement from
+this release alone.
 
-Submission-specific guidance and remaining tasks are tracked in:
+Benchmark workflow details are documented in:
 
-- [docs/SOFTWAREX_SUBMISSION_CHECKLIST.md](/Users/keremsemiz/Downloads/SPARTA-Release/docs/SOFTWAREX_SUBMISSION_CHECKLIST.md)
-- [docs/DATA_AVAILABILITY_TEMPLATE.md](/Users/keremsemiz/Downloads/SPARTA-Release/docs/DATA_AVAILABILITY_TEMPLATE.md)
-- [manuscript/README.md](/Users/keremsemiz/Downloads/SPARTA-Release/manuscript/README.md)
+- [`benchmark/README.md`](benchmark/README.md)
+- [`benchmark/reference_template.csv`](benchmark/reference_template.csv)
+- [`docs/BENCHMARK_PROTOCOL.md`](docs/BENCHMARK_PROTOCOL.md)
+
+## SoftwareX Submission Support
+
+The repository already includes the core materials typically expected by a
+SoftwareX software paper:
+
+- `README.md`
+- `LICENSE.txt`
+- source code under [`src`](src)
+- a DOI-backed software release
+- a frozen benchmark package
+- tests and CI
+
+Submission-facing notes are kept in:
+
+- [`docs/SOFTWAREX_SUBMISSION_CHECKLIST.md`](docs/SOFTWAREX_SUBMISSION_CHECKLIST.md)
+- [`docs/DATA_AVAILABILITY_TEMPLATE.md`](docs/DATA_AVAILABILITY_TEMPLATE.md)
+- [`manuscript/README.md`](manuscript/README.md)
+- [`manuscript/HIGHLIGHTS.txt`](manuscript/HIGHLIGHTS.txt)
+
+## Citation
+
+If you use SPARTA, cite the software release:
+
+> Semiz K. SPARTA: Spectral Parameter Analysis for Resonance Tracking and
+> Assessment. v1.0 [software]. Zenodo; 2026.
+> <https://doi.org/10.5281/zenodo.19368994>
+
+Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff).
 
 ## License
 
-This project is licensed under the Academic Free License 3.0.
+This project is released under the Academic Free License v3.0.
 
-- [LICENSE](/Users/keremsemiz/Downloads/SPARTA-Release/LICENSE)
-- [LICENSE.txt](/Users/keremsemiz/Downloads/SPARTA-Release/LICENSE.txt)
+- [`LICENSE`](LICENSE)
+- [`LICENSE.txt`](LICENSE.txt)

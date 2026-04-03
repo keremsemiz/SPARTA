@@ -1,0 +1,5 @@
+- In-memory Touchstone parsing removes temporary-file overhead
+- Unified peak/dip detection supports reflection and transmission analysis
+- Transmission Q uses 3 dB interpolation with explicit fallback methods
+- Frozen 33-file benchmark reports reproducible precision, recall, and F1
+- Cold runtime is below 20 ms/file and warm-cache latency below 1 ms/file

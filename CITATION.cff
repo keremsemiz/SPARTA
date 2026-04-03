@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+title: "SPARTA: Python-Based Automated Spectral Parameter Analysis and Assessment System for Resonance Tracking"
+message: "If you use SPARTA, please cite the Zenodo software release."
+type: software
+authors:
+  - family-names: "Semiz"
+    given-names: "Kerem"
+version: "v1.0"
+doi: 10.5281/zenodo.19368994
+license: "AFL-3.0"
+repository-code: "https://github.com/keremsemiz/SPARTA"
+url: "https://github.com/keremsemiz/SPARTA"
+keywords:
+  - S-parameters
+  - resonance tracking
+  - quality factor
+  - Touchstone
+  - accelerator physics
+  - VNA
+abstract: >-
+  SPARTA is an open-source Python framework for automated resonance analysis
+  from Touchstone vector network analyzer measurements. The current release
+  provides in-memory parsing, unified reflection and transmission resonance
+  detection, transmission-mode loaded-Q estimation with explicit fallbacks,
+  coupling and impedance analysis, interactive Dash-based visualization, and a
+  reproducible frozen benchmark package.
+preferred-citation:
+  type: software
+  authors:
+    - family-names: "Semiz"
+      given-names: "Kerem"
+  title: "SPARTA: Spectral Parameter Analysis for Resonance Tracking and Assessment"
+  version: "v1.0"
+  doi: 10.5281/zenodo.19368994
+  publisher: "Zenodo"
+  year: 2026
