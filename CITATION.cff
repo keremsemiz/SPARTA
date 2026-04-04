@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: "Semiz"
     given-names: "Kerem"
-version: "v1.0"
-doi: 10.5281/zenodo.19368994
+version: "v1.0.1"
+doi: 10.5281/zenodo.19418289
 license: "AFL-3.0"
 repository-code: "https://github.com/keremsemiz/SPARTA"
 url: "https://github.com/keremsemiz/SPARTA"
@@ -30,7 +30,7 @@ preferred-citation:
     - family-names: "Semiz"
       given-names: "Kerem"
   title: "SPARTA: Spectral Parameter Analysis for Resonance Tracking and Assessment"
-  version: "v1.0"
-  doi: 10.5281/zenodo.19368994
+  version: "v1.0.1"
+  doi: 10.5281/zenodo.19418289
   publisher: "Zenodo"
   year: 2026

@@ -3,7 +3,7 @@
 The software release, source code, benchmark manifest, adjudicated benchmark
 annotations, benchmark scoring outputs, and bundled representative Touchstone
 files are publicly available at Zenodo:
-<https://doi.org/10.5281/zenodo.19368994> and in the GitHub repository
+<https://doi.org/10.5281/zenodo.19418289> and in the GitHub repository
 <https://github.com/keremsemiz/SPARTA>.
 
 The full internal CERN laboratory measurement collection from which the frozen
